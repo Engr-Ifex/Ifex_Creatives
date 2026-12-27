@@ -1,6 +1,6 @@
 import React from "react";
 import FadeInSection from "../ui/FadeInSection";
-import aboutImg from "../../assets/images/about.png";
+import aboutImg from "../../assets/images/about.webp";
 import { Check } from "lucide-react";
 
 const About = () => {
@@ -108,7 +108,7 @@ const About = () => {
             </div>
           </FadeInSection>
 
-          {/* CTA + Social Proof */}
+          {/* CTA */}
           <FadeInSection delay={0.4}>
             <div className="mt-4 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               
@@ -125,14 +125,6 @@ const About = () => {
                   View My Work
                 </button>
               </a>
-
-              {/* Social proof */}
-              <div className="flex flex-col text-sm text-white/60 light:text-black/60">
-                <div className="flex gap-1 text-[#5CBF0D]">
-                  ★ ★ ★ ★ ★
-                </div>
-                <span>Projects successfully delivered</span>
-              </div>
 
             </div>
           </FadeInSection>

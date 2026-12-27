@@ -9,7 +9,8 @@ const MainLayout = () => {
       <SideNav />
       <TopActions />
 
-      <main>
+      {/* Between lg and xl the side nav sits close to the content, so keep a gutter for it. */}
+      <main className="lg:max-xl:px-20">
         <Outlet />
       </main>
     </div>

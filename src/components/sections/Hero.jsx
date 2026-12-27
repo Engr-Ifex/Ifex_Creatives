@@ -47,7 +47,7 @@ const Hero = () => {
           "
         >
           <span className="h-2 w-2 rounded-full bg-[#5CBF0D]" />
-          Your web solutions
+          Design + Development
         </div>
 
         {/* Heading */}
@@ -64,8 +64,9 @@ const Hero = () => {
             >
               Modern Websites
             </span>
-            <br />
-            For Brands That Want To Stand Out
+            <span className="block text-balance">
+              For Brands That Want To Stand Out
+            </span>
           </h1>
         </div>
 

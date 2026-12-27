@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Home, User, Briefcase, FolderKanban, Mail } from "lucide-react";
+import { Home, User, Briefcase, FolderKanban, Palette, Mail } from "lucide-react";
 
 const navItems = [
   { label: "Home", icon: Home, href: "#home", id: "home" },
   { label: "About", icon: User, href: "#about", id: "about" },
   { label: "Skills", icon: Briefcase, href: "#skills", id: "skills" },
   { label: "Projects", icon: FolderKanban, href: "#projects", id: "projects" },
+  { label: "Brand Design", icon: Palette, href: "#designs", id: "designs" },
   { label: "Contact", icon: Mail, href: "#contact", id: "contact" },
 ];
 

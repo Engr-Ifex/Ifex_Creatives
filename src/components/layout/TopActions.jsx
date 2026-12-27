@@ -8,6 +8,7 @@ import {
   User,
   Briefcase,
   FolderKanban,
+  Palette,
   Mail,
 } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
@@ -21,6 +22,7 @@ const navItems = [
   { label: "About", icon: User, href: "#about" },
   { label: "Skills", icon: Briefcase, href: "#skills" },
   { label: "Projects", icon: FolderKanban, href: "#projects" },
+  { label: "Brand Design", icon: Palette, href: "#designs" },
   { label: "Contact", icon: Mail, href: "#contact" },
 ];
 
@@ -149,7 +151,7 @@ const TopActions = () => {
 
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+              href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -290,7 +292,7 @@ const TopActions = () => {
                 </a>
   
                 <a
-                  href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+                  href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
