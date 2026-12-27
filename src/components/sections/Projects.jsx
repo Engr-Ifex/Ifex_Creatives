@@ -40,7 +40,7 @@ const Projects = () => {
         {/* Grid */}
         <div className="grid gap-8 sm:grid-cols-2">
           {projectsData.map((project, index) => (
-            <FadeInSection key={index} delay={index * 0.1}>
+            <FadeInSection key={index}>
               
               <div className="group relative cursor-pointer">
 
@@ -109,6 +109,7 @@ const Projects = () => {
                         <div className="flex items-center gap-3 text-white/70 light:text-black/70">
                           <a
                             href={project.liveLink}
+                            aria-label={`${project.title} live site`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="transition hover:text-[#5CBF0D]"
@@ -118,6 +119,7 @@ const Projects = () => {
 
                           <a
                             href={project.githubLink}
+                            aria-label={`${project.title} code on GitHub`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="transition hover:text-[#5CBF0D]"

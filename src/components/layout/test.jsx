@@ -13,8 +13,8 @@ import {
 import { FiGithub } from "react-icons/fi";
 import { LiaLinkedin } from "react-icons/lia";
 import greenlogo from "../../assets/images/greenlogo.png";
-import { useTheme } from "../../context/ThemeContext";
-import { useLoader } from "../../context/LoaderContext"; // ✅ added
+import { useTheme } from "../../hooks/useTheme";
+import { useLoader } from "../../hooks/useLoader"; // ✅ added
 
 const navItems = [
   { label: "Home", icon: Home, href: "#" },

@@ -50,7 +50,7 @@ const Contact = () => {
       <div className="relative mx-auto max-w-5xl grid gap-12 lg:grid-cols-2 items-stretch">
 
         {/* RIGHT SIDE (TEXT FIRST ON MOBILE) */}
-        <FadeInSection delay={0.1}>
+        <FadeInSection>
           <div className="order-1 lg:order-2 h-full flex flex-col justify-between">
 
             {/* TEXT */}

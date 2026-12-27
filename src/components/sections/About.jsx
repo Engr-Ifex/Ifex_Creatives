@@ -31,6 +31,8 @@ const About = () => {
               <img
                 src={aboutImg}
                 alt="About me"
+                width="1000"
+                height="960"
                 className="h-full w-full rounded-2xl object-cover"
               />
             </div>
@@ -67,7 +69,7 @@ const About = () => {
           </FadeInSection>
 
           {/* Heading */}
-          <FadeInSection delay={0.1}>
+          <FadeInSection>
             <h2 className="text-3xl font-semibold leading-tight sm:text-4xl lg:text-[34px]">
               Building Scalable Digital
               <br />
@@ -78,7 +80,7 @@ const About = () => {
           </FadeInSection>
 
           {/* Description */}
-          <FadeInSection delay={0.2}>
+          <FadeInSection>
             <p
               className="
                 max-w-xl text-sm leading-relaxed sm:text-base
@@ -95,7 +97,7 @@ const About = () => {
           </FadeInSection>
 
           {/* Bullet Points */}
-          <FadeInSection delay={0.3}>
+          <FadeInSection>
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3 text-sm text-white/80 light:text-black/80">
                 <Check size={16} className="text-[#5CBF0D]" />
@@ -109,7 +111,7 @@ const About = () => {
           </FadeInSection>
 
           {/* CTA */}
-          <FadeInSection delay={0.4}>
+          <FadeInSection>
             <div className="mt-4 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               
               {/* Button */}
