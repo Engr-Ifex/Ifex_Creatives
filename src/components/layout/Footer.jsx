@@ -99,7 +99,7 @@ const Footer = () => {
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+                  href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]

@@ -1,6 +1,6 @@
 import React from "react";
 import FadeInSection from "../ui/FadeInSection";
-import aboutImg from "../../assets/images/about.png";
+import aboutImg from "../../assets/images/about.webp";
 import { Check } from "lucide-react";
 
 const About = () => {

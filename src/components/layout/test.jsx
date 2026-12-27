@@ -130,7 +130,7 @@ const TopActions = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+              href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/80 transition hover:text-[#5CBF0D]"
@@ -234,7 +234,7 @@ const TopActions = () => {
                     </a>
       
                     <a
-                      href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+                      href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}

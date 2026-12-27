@@ -151,7 +151,7 @@ const TopActions = () => {
 
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+              href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -292,7 +292,7 @@ const TopActions = () => {
                 </a>
   
                 <a
-                  href="https://www.linkedin.com/in/ifeoluwapo-elijah-261674257/"
+                  href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}

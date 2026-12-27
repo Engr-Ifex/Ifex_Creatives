@@ -84,9 +84,12 @@ const Designs = () => {
                 "
               >
                 <img
-                  src={design.images[0]}
+                  src={design.cover}
                   alt={`${design.title}: ${design.description}`}
                   loading="lazy"
+                  decoding="async"
+                  width="560"
+                  height="560"
                   className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
                 />
 

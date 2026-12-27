@@ -1,9 +1,9 @@
 import projex from '../assets/images/projex.webp'
 import chatterbox from '../assets/images/chatterbox.webp'
-import missv from '../assets/images/missv.png'
-import moviemania from '../assets/images/moviemania.png'
-import times from '../assets/images/times.png'
-import liberation from '../assets/images/liberation.png'
+import missv from '../assets/images/missv.webp'
+import moviemania from '../assets/images/moviemania.webp'
+import times from '../assets/images/times.webp'
+import liberation from '../assets/images/liberation.webp'
 
 export const projectsData = [
   {

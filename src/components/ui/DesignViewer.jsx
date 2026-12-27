@@ -24,6 +24,13 @@ const DesignViewer = ({ design, onClose }) => {
     };
   }, []);
 
+  // Fetch the neighbouring images early so Next and Previous feel instant.
+  useEffect(() => {
+    [index + 1, index - 1].forEach((next) => {
+      new Image().src = design.images[(next + count) % count];
+    });
+  }, [design, index, count]);
+
   const move = (step) => setIndex((current) => (current + step + count) % count);
 
   const handleKeyDown = (event) => {

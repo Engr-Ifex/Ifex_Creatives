@@ -1,8 +1,10 @@
 /*
  * Every image inside src/assets/images/designs/<folder> is picked up by itself,
- * in file-name order. 01 is the cover; the rest show in the full-screen viewer.
+ * in file-name order. cover.webp is the small square shown on the page; without
+ * one, the first image is used.
  *
  * To add images to a brand: drop them in its folder (11.webp, 12.webp, ...).
+ * Save them as WebP, about 1000px wide, so the page stays fast.
  * To add a brand: create a folder, then add an entry below.
  */
 const files = import.meta.glob("../assets/images/designs/*/*.{webp,png,jpg,jpeg}", {
@@ -12,11 +14,11 @@ const files = import.meta.glob("../assets/images/designs/*/*.{webp,png,jpg,jpeg}
 
 const imagesIn = (folder) =>
   Object.keys(files)
-    .filter((path) => path.includes(`/designs/${folder}/`))
+    .filter((path) => path.includes(`/designs/${folder}/`) && !path.includes("/cover."))
     .sort()
     .map((path) => files[path]);
 
-export const designCategories = ["All", "Brand Identity", "Packaging", "Flyers & Social"];
+export const designCategories = ["All", "Brand Identity", "Packaging", "Flyers & Social", "Events", "Thumbnails"];
 
 export const designsData = [
   {
@@ -30,6 +32,12 @@ export const designsData = [
     category: "Brand Identity",
     description: "Logo and pre-order flyer",
     folder: "variety",
+  },
+  {
+    title: "PureHarvest Co.",
+    category: "Brand Identity",
+    description: "Farm produce logo and tote bags",
+    folder: "pureharvest",
   },
   {
     title: "Lumera",
@@ -91,4 +99,45 @@ export const designsData = [
     description: "Tour packages and holiday greetings",
     folder: "seascape",
   },
-].map((design) => ({ ...design, images: imagesIn(design.folder) }));
+  {
+    title: "Sunset Digital Studios",
+    category: "Flyers & Social",
+    description: "Monthly and holiday social posts",
+    folder: "sunset",
+  },
+  {
+    title: "Church Programs",
+    category: "Events",
+    description: "Flyers for services, crusades and outreach",
+    folder: "church",
+  },
+  {
+    title: "Birthday Designs",
+    category: "Events",
+    description: "Photo composites and tributes",
+    folder: "birthdays",
+  },
+  {
+    title: "NAPES Elections",
+    category: "Events",
+    description: "Student election notices and campaign flyers",
+    folder: "elections",
+  },
+  {
+    title: "Student Design Challenge",
+    category: "Events",
+    description: "Solar energy competition flyers",
+    folder: "solarchallenge",
+  },
+  {
+    title: "YouTube Thumbnails",
+    category: "Thumbnails",
+    description: "Sermon video covers",
+    folder: "thumbnails",
+  },
+].map((design) => {
+  const images = imagesIn(design.folder);
+  const cover = files[`../assets/images/designs/${design.folder}/cover.webp`] ?? images[0];
+
+  return { ...design, images, cover };
+});
