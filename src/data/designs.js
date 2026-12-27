@@ -20,6 +20,18 @@ const imagesIn = (folder) =>
 
 export const designCategories = ["All", "Brand Identity", "Packaging", "Flyers & Social", "Events", "Thumbnails"];
 
+/* The collections shown first on /design, in this order. The rest are behind "See more". */
+export const featuredFolders = [
+  "adeblox",
+  "pureharvest",
+  "velvet",
+  "luna",
+  "creamora",
+  "lumera",
+  "purevalue",
+  "sunset",
+];
+
 export const designsData = [
   {
     title: "Adeblox Recycling",

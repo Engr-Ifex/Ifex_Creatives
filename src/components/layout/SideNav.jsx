@@ -1,16 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Home, User, Briefcase, FolderKanban, Palette, Mail } from "lucide-react";
 
-const navItems = [
-  { label: "Home", icon: Home, href: "#home", id: "home" },
-  { label: "About", icon: User, href: "#about", id: "about" },
-  { label: "Skills", icon: Briefcase, href: "#skills", id: "skills" },
-  { label: "Projects", icon: FolderKanban, href: "#projects", id: "projects" },
-  { label: "Brand Design", icon: Palette, href: "#designs", id: "designs" },
-  { label: "Contact", icon: Mail, href: "#contact", id: "contact" },
-];
-
-const SideNav = () => {
+const SideNav = ({ navItems }) => {
   const [activeSection, setActiveSection] = useState("home");
 
 useEffect(() => {
@@ -37,7 +27,7 @@ useEffect(() => {
   handleScroll();
 
   return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+}, [navItems]);
   return (
     <div className="fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 lg:flex">
       <div
@@ -55,7 +45,7 @@ useEffect(() => {
           return (
             <a
               key={item.label}
-              href={item.href}
+              href={`#${item.id}`}
               title={item.label}
               className={`
                 group flex h-11 w-11 items-center justify-center rounded-2xl

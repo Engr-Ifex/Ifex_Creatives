@@ -2,10 +2,19 @@ import React from "react";
 import FadeInSection from "../ui/FadeInSection";
 import { skillsData } from "../../data/skills";
 
-const Skills = () => {
+/* Also used for the design services, which have the same card layout. */
+const Skills = ({
+  id = "skills",
+  badge = "Skills",
+  title = "What I Bring to the Table",
+  text = "A combination of development, design, and performance-focused thinking to build premium digital products.",
+  items = skillsData,
+  gridClassName = "sm:grid-cols-2 lg:grid-cols-3",
+  cardClassName = "lg:h-[250px]",
+}) => {
   return (
     <section
-      id="skills"
+      id={id}
       className="
         relative px-6 py-24 lg:px-12
         text-white light:text-black
@@ -32,11 +41,11 @@ const Skills = () => {
               "
             >
               <span className="h-2 w-2 rounded-full bg-[#5CBF0D]" />
-              Skills
+              {badge}
             </div>
 
             <h2 className="text-3xl font-semibold sm:text-4xl lg:text-[34px]">
-              What I Bring to the Table
+              {title}
             </h2>
 
             <p
@@ -45,22 +54,21 @@ const Skills = () => {
                 text-white/60 light:text-black/60
               "
             >
-              A combination of development, design, and performance-focused
-              thinking to build premium digital products.
+              {text}
             </p>
           </div>
         </FadeInSection>
 
         {/* Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {skillsData.map((category, index) => {
+        <div className={`grid gap-6 ${gridClassName}`}>
+          {items.map((category, index) => {
             const Icon = category.icon;
 
             return (
               <FadeInSection key={index}>
                 <div
-                  className="
-                    group lg:h-[250px] cursor-pointer rounded-2xl p-6
+                  className={`
+                    group ${cardClassName} cursor-pointer rounded-2xl p-6
                     transition-all duration-300 ease-out
 
                     border border-white/10 bg-[#0a0a0a]
@@ -70,7 +78,7 @@ const Skills = () => {
                     light:bg-white light:border-black/10
                     light:hover:border-[#5CBF0D]/40
                     light:hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)]
-                  "
+                  `}
                 >
                   {/* Header */}
                   <div className="mb-4 flex items-center gap-3">

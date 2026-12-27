@@ -9,8 +9,11 @@ const Button = ({
   className = "",
   ...props
 }) => {
+  // With an href it is a link that looks like a button.
+  const Tag = props.href ? "a" : "button";
+
   return (
-    <button
+    <Tag
       className={clsx(
         "group relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-4xl px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out sm:px-7 sm:py-4 sm:text-base",
 
@@ -65,7 +68,7 @@ const Button = ({
       {icon && (
         <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
       )}
-    </button>
+    </Tag>
   );
 };
 

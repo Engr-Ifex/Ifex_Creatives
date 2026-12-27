@@ -1,31 +1,11 @@
 import React, { useEffect, useState } from "react";
-import {
-  Menu,
-  Moon,
-  Sun,
-  X,
-  Home,
-  User,
-  Briefcase,
-  FolderKanban,
-  Palette,
-  Mail,
-} from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
 import { LiaLinkedin } from "react-icons/lia";
 import greenlogo from "../../assets/images/greenlogo.png";
 import { useTheme } from "../../hooks/useTheme";
 
-const navItems = [
-  { label: "Home", icon: Home, href: "#" },
-  { label: "About", icon: User, href: "#about" },
-  { label: "Skills", icon: Briefcase, href: "#skills" },
-  { label: "Projects", icon: FolderKanban, href: "#projects" },
-  { label: "Brand Design", icon: Palette, href: "#designs" },
-  { label: "Contact", icon: Mail, href: "#contact" },
-];
-
-const TopActions = () => {
+const TopActions = ({ navItems, developerLinks }) => {
   const { theme, toggleTheme } = useTheme();
 
   const [scrolled, setScrolled] = useState(false);
@@ -108,37 +88,41 @@ const TopActions = () => {
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
-            {/* Resume */}
-            <a
-              href="/RESUME.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                rounded-full border border-white/10 bg-black/30 px-5 py-3 text-sm text-white/90 backdrop-blur-xl
-                transition-all duration-300 hover:text-[#5CBF0D]
+            {developerLinks && (
+              <>
+                {/* Resume */}
+                <a
+                  href="/RESUME.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    rounded-full border border-white/10 bg-black/30 px-5 py-3 text-sm text-white/90 backdrop-blur-xl
+                    transition-all duration-300 hover:text-[#5CBF0D]
 
-                light:bg-white/70 light:border-black/10 light:text-black/80
-              "
-            >
-              Resume
-            </a>
+                    light:bg-white/70 light:border-black/10 light:text-black/80
+                  "
+                >
+                  Resume
+                </a>
 
-            {/* GitHub */}
-            <a
-              href="https://github.com/Engr-Ifex"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                flex h-11 w-11 items-center justify-center rounded-full
-                border border-white/10 bg-black/30 text-white/80
-                transition-all duration-300 hover:text-[#5CBF0D]
+                {/* GitHub */}
+                <a
+                  href="https://github.com/Engr-Ifex"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    flex h-11 w-11 items-center justify-center rounded-full
+                    border border-white/10 bg-black/30 text-white/80
+                    transition-all duration-300 hover:text-[#5CBF0D]
 
-                light:bg-white/70 light:border-black/10 light:text-black/70
-              "
-            >
-              <FiGithub size={18} />
-            </a>
+                    light:bg-white/70 light:border-black/10 light:text-black/70
+                  "
+                >
+                  <FiGithub size={18} />
+                </a>
+              </>
+            )}
 
             {/* LinkedIn */}
             <a
@@ -241,7 +225,7 @@ const TopActions = () => {
                 return (
                   <a
                     key={item.label}
-                    href={item.href}
+                    href={`#${item.id}`}
                     onClick={() => setMenuOpen(false)}
                     className="
                       flex items-center gap-3 rounded-2xl px-5 py-4
@@ -261,31 +245,35 @@ const TopActions = () => {
 
             {/* Bottom */}
             <div className="mt-6 border-t border-white/10 pt-6 light:border-black/10">
-              <a
-                href="/RESUME.pdf"
-                className="
-                  block rounded-2xl px-5 py-4
-                  border border-white/10 bg-white/[0.03]
-                  text-white/90
+              {developerLinks && (
+                <a
+                  href="/RESUME.pdf"
+                  className="
+                    block rounded-2xl px-5 py-4
+                    border border-white/10 bg-white/[0.03]
+                    text-white/90
 
-                  light:bg-black/[0.04] light:border-black/10 light:text-black/80
-                "
-              >
-                Resume
-              </a>
+                    light:bg-black/[0.04] light:border-black/10 light:text-black/80
+                  "
+                >
+                  Resume
+                </a>
+              )}
 
                  <div className="flex py-5 space-x-6">
-                      <a
-                  href="https://github.com/Engr-Ifex"
-                  aria-label="GitHub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/80 backdrop-blur-xl transition hover:text-[#5CBF0D]
-                  light:bg-white/70 light:border-black/10 light:text-black/70"
-                >
-                  <FiGithub size={18} />
-                </a>
+                {developerLinks && (
+                  <a
+                    href="https://github.com/Engr-Ifex"
+                    aria-label="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/80 backdrop-blur-xl transition hover:text-[#5CBF0D]
+                    light:bg-white/70 light:border-black/10 light:text-black/70"
+                  >
+                    <FiGithub size={18} />
+                  </a>
+                )}
   
                 <a
                   href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"

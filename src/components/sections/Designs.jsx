@@ -1,16 +1,34 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { designCategories, designsData } from "../../data/designs";
 import DesignViewer from "../ui/DesignViewer";
+import Button from "../ui/Button";
 import FadeInSection from "../ui/FadeInSection";
 
-const Designs = () => {
+/* With "featured" folders, those come first and the rest wait behind "See More". */
+const Designs = ({ featured }) => {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(null);
 
-  const visibleDesigns =
-    category === "All"
-      ? designsData
-      : designsData.filter((design) => design.category === category);
+  const [showAll, setShowAll] = useState(!featured);
+  const firstExtraRef = useRef(null);
+
+  const designs = featured
+    ? [
+        ...featured.map((folder) => designsData.find((design) => design.folder === folder)),
+        ...designsData.filter((design) => !featured.includes(design.folder)),
+      ]
+    : designsData;
+
+  const collapsed = category === "All" && !showAll;
+
+  const visibleDesigns = collapsed
+    ? designs.slice(0, featured.length)
+    : designs.filter((design) => category === "All" || design.category === category);
+
+  // The button disappears after a click, so move keyboard focus to the first new design.
+  useLayoutEffect(() => {
+    if (featured && showAll) firstExtraRef.current?.focus({ preventScroll: true });
+  }, [featured, showAll]);
 
   return (
     <section
@@ -66,10 +84,11 @@ const Designs = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-          {visibleDesigns.map((design) => (
+        <div className={`grid grid-cols-2 gap-4 sm:gap-6 ${featured ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {visibleDesigns.map((design, index) => (
             <button
               key={design.title}
+              ref={index === featured?.length ? firstExtraRef : undefined}
               type="button"
               onClick={() => setSelected(design)}
               className="
@@ -109,6 +128,14 @@ const Designs = () => {
             </button>
           ))}
         </div>
+
+        {collapsed && (
+          <div className="mt-12 flex justify-center">
+            <Button variant="secondary" onClick={() => setShowAll(true)}>
+              See More ({designs.length - featured.length})
+            </Button>
+          </div>
+        )}
       </div>
 
       {selected && (

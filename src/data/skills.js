@@ -85,3 +85,7 @@ export const skillsData = [
     ],
   },
 ];
+
+export const developmentSkills = skillsData.filter(
+  (category) => category.title !== "Creative Design"
+);
