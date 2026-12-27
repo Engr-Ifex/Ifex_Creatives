@@ -57,7 +57,7 @@ const DesignViewer = ({ design, onClose }) => {
           </button>
         </div>
 
-        {/* Tall boards scroll at a readable width instead of shrinking to fit. */}
+        {/* Tall boards scroll at a readable width instead of shrinking to fit; wide ones get more room. */}
         <div
           key={index}
           onClick={(event) => {
@@ -71,6 +71,7 @@ const DesignViewer = ({ design, onClose }) => {
             onLoad={(event) => {
               const { naturalWidth, naturalHeight, style } = event.currentTarget;
               if (naturalHeight > naturalWidth * 2) style.maxHeight = "none";
+              if (naturalWidth > naturalHeight * 1.6) style.maxWidth = "min(100%, 72rem)";
             }}
             className="m-auto max-h-full w-auto max-w-full rounded-xl object-contain sm:max-w-3xl"
           />

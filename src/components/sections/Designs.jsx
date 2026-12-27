@@ -79,7 +79,7 @@ const Designs = () => {
             >
               <div
                 className="
-                  aspect-square w-full overflow-hidden rounded-3xl border border-white/10 bg-white
+                  relative aspect-square w-full overflow-hidden rounded-3xl border border-white/10 bg-white
                   light:border-black/10
                 "
               >
@@ -89,6 +89,12 @@ const Designs = () => {
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
                 />
+
+                {design.images.length > 1 && (
+                  <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white">
+                    {design.images.length} images
+                  </span>
+                )}
               </div>
 
               <h3 className="mt-4 text-sm font-semibold transition group-hover:text-[#5CBF0D] sm:text-base">
