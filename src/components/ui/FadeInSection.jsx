@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 
-const FadeInSection = ({ children, delay = 0 }) => {
+const MotionDiv = motion.div;
+
+const FadeInSection = ({ children }) => {
   return (
-    <motion.div
+    <MotionDiv
         initial={{
             opacity: 0,
             y: 40,
@@ -22,7 +24,7 @@ const FadeInSection = ({ children, delay = 0 }) => {
         viewport={{ once: true, margin: "-100px" }}
         >
       {children}
-    </motion.div>
+    </MotionDiv>
   );
 };
 

@@ -1,30 +1,27 @@
 import React, { useEffect, useState } from "react";
 import greenlogo from "../../assets/images/greenlogo.png";
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "../../hooks/useTheme";
+import { useLoader } from "../../hooks/useLoader";
 
 const Loader = () => {
   const { theme } = useTheme();
-  const [visible, setVisible] = useState(true);
+  const { setLoading } = useLoader();
   const [exit, setExit] = useState(false);
 
+  // Show the logo briefly, then play the exit animation.
   useEffect(() => {
-    // Total loader time (controls how long it stays)
-    const timer = setTimeout(() => {
-      setExit(true); // trigger exit animation
-
-      // Wait for animation to finish before removing
-      setTimeout(() => {
-        setVisible(false);
-      }, 800);
-    }, 1800); // ⬅️ adjust this for how long loader stays
-
+    const timer = setTimeout(() => setExit(true), 800);
     return () => clearTimeout(timer);
   }, []);
 
-  if (!visible) return null;
+  // Remove the loader only when its own exit animation ends, not its children's.
+  const handleAnimationEnd = (event) => {
+    if (event.target === event.currentTarget) setLoading(false);
+  };
 
   return (
     <div
+      onAnimationEnd={handleAnimationEnd}
       className={`
         fixed inset-0 z-[999] flex flex-col items-center justify-center
         transition-colors duration-500

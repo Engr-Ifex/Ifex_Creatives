@@ -88,6 +88,7 @@ const Footer = () => {
 
                 <a
                   href="https://github.com/Engr-Ifex"
+                  aria-label="GitHub"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]
@@ -100,6 +101,7 @@ const Footer = () => {
 
                 <a
                   href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
+                  aria-label="LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]
@@ -112,6 +114,7 @@ const Footer = () => {
 
                 <a
                   href="https://x.com/Ifeoluwapo24165"
+                  aria-label="X (Twitter)"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]

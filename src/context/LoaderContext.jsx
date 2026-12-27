@@ -1,19 +1,9 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-const LoaderContext = createContext();
-
-export const useLoader = () => useContext(LoaderContext);
+import { useState } from "react";
+import { LoaderContext } from "../hooks/useLoader";
 
 export const LoaderProvider = ({ children }) => {
-  const [loading, setLoading] = useState(true); // ✅ start as true
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1200); // ⏱️ adjust timing here
-
-    return () => clearTimeout(timer);
-  }, []);
+  // Starts as true. The Loader turns it off once its exit animation has finished.
+  const [loading, setLoading] = useState(true);
 
   return (
     <LoaderContext.Provider value={{ loading, setLoading }}>

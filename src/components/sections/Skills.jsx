@@ -57,7 +57,7 @@ const Skills = () => {
             const Icon = category.icon;
 
             return (
-              <FadeInSection key={index} delay={index * 0.1}>
+              <FadeInSection key={index}>
                 <div
                   className="
                     group lg:h-[250px] cursor-pointer rounded-2xl p-6
