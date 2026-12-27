@@ -1,7 +1,16 @@
 import React from "react";
 import Button from "../ui/Button";
 
-const Hero = () => {
+/* The homepage uses the default text. Other pages pass their own, with buttons as children. */
+const Hero = ({
+  badge = "Design + Development",
+  lead = "I Build",
+  highlight = "Modern Websites",
+  rest = "For Brands That Want To Stand Out",
+  text = "I’m Ife, a software developer and creative designer crafting premium, responsive, and conversion-focused web experiences with clean code and strong visual direction.",
+  strongHighlight = false,
+  children,
+}) => {
   return (
     <section
       id="home"
@@ -47,25 +56,29 @@ const Hero = () => {
           "
         >
           <span className="h-2 w-2 rounded-full bg-[#5CBF0D]" />
-          Design + Development
+          {badge}
         </div>
 
         {/* Heading */}
         <div className="relative inline-block">
           <h1 className="relative z-10 max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl lg:text-6xl">
-            I Build{" "}
+            {lead}{" "}
             <span
-              className="
+              className={`
                 bg-gradient-to-r from-[#8FD82A] via-[#D8F7A8] to-white 
                 bg-clip-text text-transparent 
                 [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]
-                light:to-[#ccf095]
-              "
+                ${
+                  strongHighlight
+                    ? "light:from-[#3B7D08] light:via-[#4A9A0A] light:to-[#3B7D08]"
+                    : "light:to-[#ccf095]"
+                }
+              `}
             >
-              Modern Websites
+              {highlight}
             </span>
             <span className="block text-balance">
-              For Brands That Want To Stand Out
+              {rest}
             </span>
           </h1>
         </div>
@@ -77,20 +90,21 @@ const Hero = () => {
             light:text-black/60
           "
         >
-          I’m Ife, a software developer and creative designer crafting premium,
-          responsive, and conversion-focused web experiences with clean code and
-          strong visual direction.
+          {text}
         </p>
 
         {/* CTA */}
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
-          <a href="#projects">
-            <Button icon>View My Work</Button>
-          </a>
-
-          <a href="#contact">
-            <Button variant="secondary">Let’s Talk</Button>
-          </a>
+          {children ?? (
+            <>
+              <Button href="#projects" icon>
+                View My Work
+              </Button>
+              <Button href="#contact" variant="secondary">
+                Let’s Talk
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </section>

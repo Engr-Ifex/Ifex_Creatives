@@ -1,9 +1,14 @@
 import React, { useState } from "react";
+import Button from "../ui/Button";
 import FadeInSection from "../ui/FadeInSection";
 import { FiMail, FiGithub, FiLinkedin, FiTwitter } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
-const Contact = () => {
+const Contact = ({
+  text = "I’m currently available for freelance projects and open to full-time roles. If you have something in mind or just want to connect, feel free to reach out.",
+  whatsapp,
+  showGithub = true,
+}) => {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -69,9 +74,19 @@ const Contact = () => {
               </h2>
 
               <p className="mt-4 max-w-md text-sm text-white/60 light:text-black/60">
-                I’m currently available for freelance projects and open to full-time roles. 
-                If you have something in mind or just want to connect, feel free to reach out.
+                {text}
               </p>
+
+              {whatsapp && (
+                <Button
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6"
+                >
+                  Chat on WhatsApp
+                </Button>
+              )}
             </div>
 
             {/* CONTACT CARD */}
@@ -124,23 +139,25 @@ const Contact = () => {
                 </a>
 
                 {/* GitHub */}
-                <a
-                  href="https://github.com/Engr-Ifex"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 group"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 transition group-hover:bg-[#5CBF0D]/10
-                    light:bg-black/[0.04]">
-                    <FiGithub />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/50 light:text-black/50">GITHUB</p>
-                    <p className="text-sm text-white group-hover:text-[#5CBF0D] light:text-black">
-                      View my repositories
-                    </p>
-                  </div>
-                </a>
+                {showGithub && (
+                  <a
+                    href="https://github.com/Engr-Ifex"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 group"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 transition group-hover:bg-[#5CBF0D]/10
+                      light:bg-black/[0.04]">
+                      <FiGithub />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/50 light:text-black/50">GITHUB</p>
+                      <p className="text-sm text-white group-hover:text-[#5CBF0D] light:text-black">
+                        View my repositories
+                      </p>
+                    </div>
+                  </a>
+                )}
 
                 {/* Twitter */}
                 <a

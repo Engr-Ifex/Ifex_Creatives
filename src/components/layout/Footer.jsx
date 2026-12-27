@@ -4,7 +4,7 @@ import { FiGithub } from "react-icons/fi";
 import { LiaLinkedin } from "react-icons/lia";
 import { FaXTwitter } from "react-icons/fa6";
 
-const Footer = () => {
+const Footer = ({ navItems, developerLinks, text }) => {
   return (
     <footer className="relative mt-24 border-t border-white/10 px-6 py-16 lg:px-12
       light:border-black/10 light:bg-white">
@@ -23,8 +23,7 @@ const Footer = () => {
 
             <p className="max-w-sm text-sm leading-relaxed text-white/60
               light:text-black/60">
-              Building modern, scalable, and visually engaging web experiences.
-              Focused on clean code, performance, and strong design direction.
+              {text}
             </p>
 
             {/* CTA */}
@@ -47,17 +46,10 @@ const Footer = () => {
             <div className="flex flex-col gap-3 text-sm text-white/60
               light:text-black/60">
 
-              {[
-                { label: "Home", link: "#" },
-                { label: "About", link: "#about" },
-                { label: "Skills", link: "#skills" },
-                { label: "Projects", link: "#projects" },
-                { label: "Brand Design", link: "#designs" },
-                { label: "Contact", link: "#contact" },
-              ].map((item, i) => (
+              {navItems.map((item) => (
                 <a
-                  key={i}
-                  href={item.link}
+                  key={item.id}
+                  href={`#${item.id}`}
                   className="transition-all duration-300 hover:text-[#5CBF0D]"
                 >
                   {item.label}
@@ -86,18 +78,20 @@ const Footer = () => {
               {/* Icons */}
               <div className="flex gap-4 mt-2">
 
-                <a
-                  href="https://github.com/Engr-Ifex"
-                  aria-label="GitHub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]
-                  transition-all duration-300 hover:-translate-y-1 hover:text-[#5CBF0D]
+                {developerLinks && (
+                  <a
+                    href="https://github.com/Engr-Ifex"
+                    aria-label="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]
+                    transition-all duration-300 hover:-translate-y-1 hover:text-[#5CBF0D]
 
-                  light:border-black/10 light:bg-black/[0.04]"
-                >
-                  <FiGithub size={18} />
-                </a>
+                    light:border-black/10 light:bg-black/[0.04]"
+                  >
+                    <FiGithub size={18} />
+                  </a>
+                )}
 
                 <a
                   href="https://www.linkedin.com/in/ifeoluwapo-adesoji/"
