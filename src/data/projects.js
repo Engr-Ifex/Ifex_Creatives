@@ -1,9 +1,29 @@
+import projex from '../assets/images/projex.webp'
+import chatterbox from '../assets/images/chatterbox.webp'
 import missv from '../assets/images/missv.png'
 import moviemania from '../assets/images/moviemania.png'
 import times from '../assets/images/times.png'
 import liberation from '../assets/images/liberation.png'
 
 export const projectsData = [
+  {
+    title: "PROJEX",
+    image: projex,
+    description:
+      "Project management for teams: workspaces, tasks, roles, notifications and a dashboard that shows what needs attention.",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+    liveLink: "https://projex12.vercel.app",
+    githubLink: "https://github.com/Engr-Ifex/project-management-api",
+  },
+  {
+    title: "ChatterBox",
+    image: chatterbox,
+    description:
+      "A community forum with discussions, replies, categories, reporting, and moderator and admin tools.",
+    technologies: ["React", "TailwindCSS", "Node.js", "Express", "MongoDB"],
+    liveLink: "https://chatterboxcb.vercel.app",
+    githubLink: "https://github.com/Engr-Ifex/community_forum",
+  },
   {
     title: "MovieMania",
     image: moviemania,

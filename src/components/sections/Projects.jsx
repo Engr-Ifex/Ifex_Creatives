@@ -32,7 +32,7 @@ const Projects = () => {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60 light:text-black/60">
-              A selection of projects showcasing my skills in development and design.
+              Websites and web apps I have designed and built.
             </p>
           </div>
         </FadeInSection>

@@ -52,6 +52,7 @@ const Footer = () => {
                 { label: "About", link: "#about" },
                 { label: "Skills", link: "#skills" },
                 { label: "Projects", link: "#projects" },
+                { label: "Brand Design", link: "#designs" },
                 { label: "Contact", link: "#contact" },
               ].map((item, i) => (
                 <a
