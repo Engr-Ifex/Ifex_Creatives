@@ -78,7 +78,7 @@ const DesignViewer = ({ design, onClose }) => {
             onLoad={(event) => {
               const { naturalWidth, naturalHeight, style } = event.currentTarget;
               if (naturalHeight > naturalWidth * 2) style.maxHeight = "none";
-              if (naturalWidth > naturalHeight * 1.6) style.maxWidth = "min(100%, 72rem)";
+              if (naturalWidth > naturalHeight * 1.5) style.maxWidth = "min(100%, 72rem)";
             }}
             className="m-auto max-h-full w-auto max-w-full rounded-xl object-contain sm:max-w-3xl"
           />
