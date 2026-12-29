@@ -23,12 +23,12 @@ export const designCategories = ["All", "Brand Identity", "Packaging", "Flyers &
 /* The collections shown first on /design, in this order. The rest are behind "See more". */
 export const featuredFolders = [
   "adeblox",
+  "brivon",
+  "lumera",
   "pureharvest",
   "velvet",
   "luna",
   "creamora",
-  "lumera",
-  "purevalue",
   "sunset",
 ];
 
@@ -38,6 +38,18 @@ export const designsData = [
     category: "Brand Identity",
     description: "Logo, colours, typography and branded items",
     folder: "adeblox",
+  },
+  {
+    title: "Brivon Coffee",
+    category: "Brand Identity",
+    description: "Brand book, packaging and social posts",
+    folder: "brivon",
+  },
+  {
+    title: "Lumera",
+    category: "Brand Identity",
+    description: "Brand book, branded items and social posts",
+    folder: "lumera",
   },
   {
     title: "The Variety Place",
@@ -50,12 +62,6 @@ export const designsData = [
     category: "Brand Identity",
     description: "Farm produce logo and tote bags",
     folder: "pureharvest",
-  },
-  {
-    title: "Lumera",
-    category: "Brand Identity",
-    description: "Brand look carried across a social series",
-    folder: "lumera",
   },
   {
     title: "Velvet Crust",
