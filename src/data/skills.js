@@ -5,13 +5,20 @@ import {
   Code,
   Wrench,
   Palette,
+  Clapperboard,
+  HardDrive,
+  PenTool,
 } from "lucide-react";
 import { DiPhotoshop, DiIllustrator } from "react-icons/di";
+import { FaAws } from "react-icons/fa6";
 import {
+  SiHtml5,
+  SiCss,
   SiTypescript,
   SiTailwindcss,
   SiExpress,
   SiMongodb,
+  SiMysql,
   SiPostgresql,
   SiFirebase,
   SiSupabase,
@@ -21,7 +28,8 @@ import {
   SiPostman,
   SiReact,
   SiNodedotjs,
-  SiGit
+  SiGit,
+  SiGithub,
 } from "react-icons/si";
 
 export const skillsData = [
@@ -30,6 +38,8 @@ export const skillsData = [
     icon: Layout,
     description: "Building responsive and modern UI with performance in mind.",
     skills: [
+      { name: "HTML5", icon: SiHtml5 },
+      { name: "CSS3", icon: SiCss },
       {  name: "React.js", icon:  SiReact },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind CSS", icon: SiTailwindcss },
@@ -50,11 +60,14 @@ export const skillsData = [
     description: "Managing data and deploying modern applications.",
     skills: [
       { name: "MongoDB", icon: SiMongodb },
+      { name: "MySQL", icon: SiMysql },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Firebase", icon: SiFirebase },
       { name: "Supabase", icon:  SiSupabase },
       { name: "Vercel", icon: SiVercel },
       { name: "Netlify", icon: SiNetlify },
+      { name: "AWS", icon: FaAws },
+      { name: "VPS", icon: HardDrive },
     ],
   },
   {
@@ -72,6 +85,7 @@ export const skillsData = [
     description: "Tools that improve workflow and development efficiency.",
     skills: [
       { name: "Git", icon: SiGit},
+      { name: "GitHub", icon: SiGithub },
       { name: "Postman", icon: SiPostman },
     ],
   },
@@ -82,6 +96,8 @@ export const skillsData = [
     skills: [
       { name: "Adobe Photoshop", icon: DiPhotoshop },
       { name: "Adobe Illustrator", icon: DiIllustrator },
+      { name: "CapCut (Video Editing)", icon: Clapperboard },
+      { name: "Pixellab (Graphics)", icon: PenTool },
     ],
   },
 ];
