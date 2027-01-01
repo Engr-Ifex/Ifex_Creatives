@@ -10,7 +10,7 @@ const Skills = ({
   text = "A combination of development, design, and performance-focused thinking to build premium digital products.",
   items = skillsData,
   gridClassName = "sm:grid-cols-2 lg:grid-cols-3",
-  cardClassName = "lg:h-[250px]",
+  cardClassName = "lg:h-full lg:min-h-[250px]",
 }) => {
   return (
     <section
