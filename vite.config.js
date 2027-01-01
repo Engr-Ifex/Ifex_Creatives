@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { pages, siteUrl } from './src/data/pages.js'
 
-const addMeta = (html, { path, title, description }) =>
+const addMeta = (html, { path, title, description, image, imageAlt }) =>
   html.replace(
     '<!--page-meta-->',
     `<title>${title}</title>
@@ -13,7 +13,11 @@ const addMeta = (html, { path, title, description }) =>
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${siteUrl}${path}" />
-    <meta name="twitter:card" content="summary" />`,
+    <meta property="og:image" content="${siteUrl}${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${imageAlt}" />
+    <meta name="twitter:card" content="summary_large_image" />`,
   )
 
 /** Gives each page its own HTML file (index.html, design/index.html, web/index.html). */

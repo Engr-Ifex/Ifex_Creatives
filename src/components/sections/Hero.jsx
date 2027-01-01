@@ -8,7 +8,6 @@ const Hero = ({
   highlight = "Modern Websites",
   rest = "For Brands That Want To Stand Out",
   text = "I’m Ife, a software developer and creative designer crafting premium, responsive, and conversion-focused web experiences with clean code and strong visual direction.",
-  strongHighlight = false,
   children,
 }) => {
   return (
@@ -64,16 +63,12 @@ const Hero = ({
           <h1 className="relative z-10 max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl lg:text-6xl">
             {lead}{" "}
             <span
-              className={`
+              className="
                 bg-gradient-to-r from-[#8FD82A] via-[#D8F7A8] to-white 
                 bg-clip-text text-transparent 
                 [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]
-                ${
-                  strongHighlight
-                    ? "light:from-[#3B7D08] light:via-[#4A9A0A] light:to-[#3B7D08]"
-                    : "light:to-[#ccf095]"
-                }
-              `}
+                light:from-[#3B7D08] light:via-[#4A9A0A] light:to-[#3B7D08]
+              "
             >
               {highlight}
             </span>
