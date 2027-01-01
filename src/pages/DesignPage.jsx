@@ -25,7 +25,6 @@ const DesignPage = () => {
         highlight="Brand Visuals"
         rest="That Make Your Business Stand Out"
         text="I’m Ife, a brand designer. I create logos, packaging, flyers and social media graphics for businesses, churches and events."
-        strongHighlight
       >
         <Button href="#designs" icon>
           View My Designs

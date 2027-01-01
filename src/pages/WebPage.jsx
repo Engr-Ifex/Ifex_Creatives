@@ -22,7 +22,6 @@ const WebPage = () => {
         highlight="Websites and Web Apps"
         rest="From Front End to Back End"
         text="I’m Ife, a full-stack developer working with React, Node.js, Express and MongoDB. I’m available for freelance projects and open to full-time roles."
-        strongHighlight
       >
         <Button href="#projects" icon>
           View My Projects
